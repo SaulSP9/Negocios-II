@@ -64,3 +64,7 @@ La tienda registra pedidos y comprobantes internos. Cobros bancarios, facturas f
 ## Entrega Unidad 4
 
 La tienda editorial abre en `/` y el menú para el personal en `/gestion`. Consulta la [guía de instalación, demostración y rutas](docs/TIENDA_U4.md), la [matriz de validación](docs/VALIDACION_U4.md) y los [resultados de pruebas](docs/RESULTADOS_PRUEBAS_U4.txt).
+
+## Etapa 5
+
+Consulta [instalación, pruebas de seguridad y guion para la defensa](docs/ETAPA_5.md) y los [resultados observados](docs/RESULTADOS_ETAPA_5.txt). El comando `php artisan test --filter=Stage5SecurityTest` ejecuta la revisión defensiva principal.

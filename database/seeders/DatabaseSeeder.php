@@ -31,6 +31,12 @@ class DatabaseSeeder extends Seeder
                 'image' => $p['image'], 'badge' => $p['badge'], 'description' => $p['description'], 'active' => true,
             ]);
         }
+        foreach (array_filter($products, fn (array $product) => $product['badge'] === 'DESTACADO') as $product) {
+            Product::query()->whereKey($product['id'])->where('name', $product['name'])
+                ->where('image', $product['image'])->where('badge', 'PROMO -20%')
+                ->update(['badge' => 'DESTACADO']);
+        }
+
         Auction::firstOrCreate(['id' => 1], ['name' => 'HF Signature Hoodie (Sample 1/1)',
             'image' => Editorial::section('subasta'), 'current_bid_cents' => 350000, 'ends_at' => now()->addDays(7)]);
         Promocion::firstOrCreate(['nombre' => 'Back in Stock'], [
