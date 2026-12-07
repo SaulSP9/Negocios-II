@@ -1,0 +1,32 @@
+HF STUDIOS · EVIDENCIA DE CIERRE DE LA ETAPA 5
+6 de diciembre de 2026 · hora de Ciudad de México
+
+Base del repositorio revisado: 5e321cac2f2bf8365f6bd3337c3d2f9aa46f1923.
+Entorno de trabajo: PHP 8.4.28, Laravel 12.75.0, Node.js 24, Vite 7.3.8,
+SQLite temporal y Chromium 156. No se utilizaron datos ni cobros reales.
+
+Resultados
+- Instalación desde los archivos de bloqueo y compilación de Vite: aprobadas.
+- PHPUnit: 77 pruebas aprobadas, 732 aserciones. Ocho casos corresponden
+  a la clase nueva Stage5SecurityTest (54 aserciones).
+- Prueba HTTP e interfaz: 10 grupos aprobados. Incluye respuesta 419 por
+  falta de token CSRF, roles de gestión, operaciones y un recibo PDF.
+- En el navegador se observaron dos piezas destacadas. Se recorrió
+  Novedades, carrito, pago simulado con monedero y recibo. El acceso a
+  Gestión desde una cuenta de cliente devolvió 403.
+- Búsqueda SQL: la consulta usó marcadores y el nombre ficticio se mantuvo
+  en los parámetros enlazados en CRM y catálogo.
+- Registro, contraseña con hash, escape de texto, límite de intentos y
+  cabeceras: aprobados en los escenarios automatizados.
+- Verificación de imágenes: 24 de 24 referencias locales válidas.
+- Respaldo y restauración de una base de demostración en una ruta
+  independiente: comprobación de integridad correcta. Coincidieron las
+  cantidades de usuarios, productos y pedidos.
+- El verificador de producción rechazó la configuración local y aprobó
+  los 11 controles con variables de producción en un entorno de ensayo.
+- Composer audit --locked y npm audit informaron cero avisos en el momento
+  de la consulta, después de actualizar las dependencias.
+
+Las pruebas documentan los controles observados en este entorno. El
+despliegue público, el certificado y la pasarela externa requieren el
+alojamiento de destino.

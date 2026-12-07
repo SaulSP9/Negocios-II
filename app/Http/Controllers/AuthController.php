@@ -39,9 +39,11 @@ class AuthController extends Controller
         $request->merge(['email' => strtolower(trim((string) $request->email))]);
         $data = $request->validate(['name' => 'required|string|min:2|max:120', 'email' => 'required|email|max:255|unique:users,email', 'password' => ['required', 'string', 'min:12', 'max:72', ...($request->has('password_confirmation') ? ['confirmed'] : [])]]);
         $user = DB::transaction(function () use ($data) {
-            $user = User::create($data);
             $client = Cliente::firstOrCreate(['correo' => $data['email']], ['nombre' => $data['name']]);
-            abort_if(User::where('cliente_id', $client->id)->exists(), 409, 'Este perfil ya tiene una cuenta.');
+            if (! $client->wasRecentlyCreated) {
+                throw ValidationException::withMessages(['email' => 'No se pudo activar la cuenta con este correo. Contacta a atención al cliente.']);
+            }
+            $user = User::create($data);
             $user->forceFill(['cliente_id' => $client->id])->save();
 
             return $user;

@@ -39,7 +39,16 @@ final class Editorial
 
     public static function productImage(?string $path): string
     {
-        $path = ltrim((string) $path, '/');
+        $path = trim((string) $path);
+        if (filter_var($path, FILTER_VALIDATE_URL) !== false) {
+            $url = parse_url($path);
+            if (in_array(strtolower($url['scheme'] ?? ''), ['https', 'http'], true)
+                && ! empty($url['host']) && ! isset($url['user']) && ! isset($url['pass'])) {
+                return $path;
+            }
+        }
+
+        $path = ltrim($path, '/');
         if (preg_match('#\Aimages/hf-studios/[a-z0-9/.-]+\.(?:webp|jpg|png)\z#', $path)
             && ! str_contains($path, '..') && is_file(public_path($path))) {
             return $path;

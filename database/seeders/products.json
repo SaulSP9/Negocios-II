@@ -6,7 +6,7 @@
     "originalPrice": 1890,
     "price": 1512,
     "image": "images/hf-studios/productos/hoodie-esencial.webp",
-    "badge": "PROMO -20%",
+    "badge": "DESTACADO",
     "category": "Hoodie",
     "description": "Hoodie premium de alta calidad con ajuste relajado y diseño minimalista. Algodón de alto gramaje para durabilidad excepcional."
   },
@@ -50,7 +50,7 @@
     "originalPrice": 2490,
     "price": 1992,
     "image": "images/hf-studios/productos/cargo-pants.webp",
-    "badge": "PROMO -20%",
+    "badge": "DESTACADO",
     "category": "Pants",
     "description": "Pantalones cargo utilitarios con múltiples bolsillos tridimensionales y tela resistente al desgarro."
   },

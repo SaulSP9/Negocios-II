@@ -20,7 +20,7 @@
     },
     "dependencies": {
         "alpinejs": "3.14.9",
-        "jspdf": "3.0.4",
-        "jspdf-autotable": "5.0.2"
+        "jspdf": "4.2.1",
+        "jspdf-autotable": "5.0.9"
     }
 }
